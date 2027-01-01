@@ -7,6 +7,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.startup import ensure_first_admin
 from app.db import engine, get_session
 from app.routers.auth import router as auth_router
+from app.routers.appointments import router as appointments_router
+from app.routers.doctors import router as doctors_router
 
 
 @asynccontextmanager
@@ -20,6 +22,8 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 app.include_router(auth_router)
+app.include_router(doctors_router)
+app.include_router(appointments_router)
 
 
 @app.get("/health")
